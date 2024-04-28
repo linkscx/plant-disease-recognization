@@ -6,4 +6,5 @@
 /code/checkpoints/best_model/*
 /code/checkpoints/resnet50/*
 /.idea
+!**/.gitkeep
 **/.DS_Store
