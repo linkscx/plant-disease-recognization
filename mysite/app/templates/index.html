@@ -69,6 +69,7 @@
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;快速准确的植物病虫害检测对提高农业生产率是特别重要的，传统上依赖于人类专家来诊断由疾病、害虫、营养缺乏或极端天气引起的植物异常。
             然而这样是昂贵、费时且不切实际的。为了应对这些挑战，利用图像处理技术进行植物病虫害识别已经成为了一个热门的研究课题。本系统利用残差神经网络（ResNet），经过训练得到效果较好的模型，可以从图像中自动提取特征，实现对农作物病虫害的快速、准确识别。
         </blockquote>
+
         <div style="padding: 10px;">
             <div class="layui-carousel" id="test1">
                 <div carousel-item>
@@ -121,11 +122,11 @@
         var carousel = layui.carousel;
         //建造实例
         carousel.render({
-            elem: '#test1' //指向容器选择器
+            elem: '#test1' //绑定容器选择器
             , width: '100%' //设置容器宽度
             , height: '460px' //设置容器高度
             , arrow: 'always' //始终显示箭头
-            , interval: 2500 //设置轮播时间为3秒
+            , interval: 2500 //设置轮播时间为2.5秒
             //,anim: 'updown' //切换动画方式
         });
     });

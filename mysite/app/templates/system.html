@@ -17,11 +17,11 @@
         .layui-divider1 {
             width: 2px; /* 分割线的宽度 */
             background-color: #e6e6e6; /* 分割线的颜色，这里使用了较浅的灰色 */
-            height: 70%; /* 分割线的高度，与栅格同高 */
+            height: 80%; /* 分割线的高度，与栅格同高 */
             position: absolute;
             left: 33.3%;
             transform: translateX(-50%);
-            top: 15%;
+            top: 30%;
             bottom: 0;
             margin: auto; /* 使分割线垂直居中 */
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* 添加阴影，增加立体感 */
@@ -31,11 +31,11 @@
         .layui-divider2 {
             width: 2px; /* 分割线的宽度 */
             background-color: #e6e6e6; /* 分割线的颜色，这里使用了较浅的灰色 */
-            height: 70%; /* 分割线的高度，与栅格同高 */
+            height: 80%; /* 分割线的高度，与栅格同高 */
             position: absolute;
             left: 66.6%;
             transform: translateX(-50%);
-            top: 15%;
+            top: 30%;
             bottom: 0;
             margin: auto; /* 使分割线垂直居中 */
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* 添加阴影，增加立体感 */
@@ -225,10 +225,10 @@
         var $ = layui.jquery;
         //执行实例
         var uploadInst = upload.render({
-            elem: '#choose_img', //绑定元素
+            elem: '#choose_img', //绑定选择按钮
             multiple: false,
             method: 'POST',
-            bindAction: '#submit_img',
+            bindAction: '#submit_img', //绑定上传按钮
             auto: false,  //禁止自动上传
             data: {
                 'csrfmiddlewaretoken': function () {        //POST方法需要进行验证 获取验证
@@ -236,13 +236,13 @@
                 }
             },
             acceptMime: 'image/*',
-            exts: 'jpg|JPG',
+            exts: 'jpg|JPG',         //只接收jpg扩展名的文件
             url: "{% url 'upload' %}", //上传接口
             choose: function (obj) { //obj参数包含的信息，跟 choose回调完全一致
                 //将每次选择的文件追加到文件队列
                 var lastFile = null;
                 obj.preview(function (index, file, result) {
-                    $(".layui-upload-list").empty();
+                    $(".layui-upload-list").empty(); //清空div里面的东西，下一句是往div里添加元素
                     $(".layui-upload-list").append('<img src="' + result + '"  style="max-width:370px; max-height:370px;">')
                     lastFile = file;
                     // console.log(1, index); //得到文件索引
@@ -256,9 +256,7 @@
                 };
             },
             done: function (res) {
-                //imgs = imgs.concat(res.Data)
-                //console.log(imgs)
-                if (res.code == 0) {
+                if (res.code == 0) { //res是views.py的upload函数返回值，是个字典
                     layer.msg("图片上传成功！正在识别。", {icon: 1, time: 3000}
                         //,function(){setTimeout('window.location.reload()',1000);}  //上传成功后刷新页面
                         // window.location.href="{:url('test/index')}" //上传成功后跳转指定页面

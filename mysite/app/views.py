@@ -7,7 +7,6 @@ from .models import CropDisease
 import uuid
 import os
 
-
 import warnings
 from torch.utils.data import DataLoader
 from collections import OrderedDict
@@ -26,11 +25,12 @@ def upload(request):
     if request.method == 'GET':
         return render(request, 'system.html')
     if request.method == 'POST':
-        file = request.FILES['file']
-        unique_filename = uuid.uuid4().hex + '.' + file.name.split('.')[-1]
+        file = request.FILES['file'] #获取文件
+        unique_filename = uuid.uuid4().hex + '.' + file.name.split('.')[-1] #文件随机命名
         fs = FileSystemStorage(location=settings.MEDIA_ROOT)
-        filename = fs.save(unique_filename, file)
-        filepath = str(settings.MEDIA_ROOT) + os.sep + str(filename)
+        filename = fs.save(unique_filename, file) #保存文件
+        filepath = str(settings.MEDIA_ROOT) + os.sep + str(filename) #获取文件路径
+
         result = predict(filepath) #进行预测
         index = int(result['index'])
         info = CropDisease.objects.filter(id=index).values_list('diseaseInfo')
@@ -42,7 +42,7 @@ def upload(request):
                              'label2': result['label2'], 'acc2': result['acc2'],
                              'info': info, 'advice': advice})
 
-def predict(filename):
+def predict(filename): #filename是图片的绝对路径
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
@@ -94,6 +94,7 @@ def predict(filename):
             pred_label = pred_label + 2
         if top_2_lebel > 43:
             top_2_lebel = top_2_lebel + 2
+
         return {'label' : config.LABEL_NAMES[pred_label], 'acc' : pred_acc,
                 'label2': config.LABEL_NAMES[top_2_lebel], 'acc2': top_2_acc,
                 'index': pred_label}
