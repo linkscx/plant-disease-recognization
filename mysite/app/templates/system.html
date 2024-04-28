@@ -1,0 +1,288 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>农作物病虫害识别系统</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'layui/css/layui.css' %}" media="all">
+    <style>
+        .layui-carousel img {
+            width: 100%;
+            height: auto;
+        }
+
+        .layui-divider1 {
+            width: 2px; /* 分割线的宽度 */
+            background-color: #e6e6e6; /* 分割线的颜色，这里使用了较浅的灰色 */
+            height: 70%; /* 分割线的高度，与栅格同高 */
+            position: absolute;
+            left: 33.3%;
+            transform: translateX(-50%);
+            top: 15%;
+            bottom: 0;
+            margin: auto; /* 使分割线垂直居中 */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* 添加阴影，增加立体感 */
+            opacity: 0.5; /* 设置透明度 */
+        }
+
+        .layui-divider2 {
+            width: 2px; /* 分割线的宽度 */
+            background-color: #e6e6e6; /* 分割线的颜色，这里使用了较浅的灰色 */
+            height: 70%; /* 分割线的高度，与栅格同高 */
+            position: absolute;
+            left: 66.6%;
+            transform: translateX(-50%);
+            top: 15%;
+            bottom: 0;
+            margin: auto; /* 使分割线垂直居中 */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* 添加阴影，增加立体感 */
+            opacity: 0.5; /* 设置透明度 */
+        }
+
+        .layui-response-list {
+            position: relative;
+            left: 10px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+    <div class="layui-header">
+        <div class="layui-logo layui-hide-xs layui-bg-black">农作物病虫害识别系统</div>
+        <!-- 头部区域（可配合layui 已有的水平导航） -->
+        <ul class="layui-nav layui-layout-left">
+            <!-- 移动端显示 -->
+            <li class="layui-nav-item layui-show-xs-inline-block layui-hide-sm" lay-header-event="menuLeft">
+                <i class="layui-icon layui-icon-spread-left"></i>
+            </li>
+            <li class="layui-nav-item layui-hide-xs"><a href="{% url 'index' %}">主页</a></li>
+            <li class="layui-nav-item layui-hide-xs"><a href="{% url 'system' %}">识别系统</a></li>
+        </ul>
+        <ul class="layui-nav layui-layout-right">
+            <li class="layui-nav-item" lay-header-event="menuRight" lay-unselect>
+                <a href="javascript:;">
+                    <i class="layui-icon layui-icon-more-vertical"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="layui-side layui-bg-black">
+        <div class="layui-side-scroll">
+            <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+            <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                <li class="layui-nav-item"><a href="{% url 'index' %}">主页</a></li>
+                <li class="layui-nav-item layui-nav-itemed">
+                    <a class="" href="javascript:;">主要功能</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="{% url 'system' %}">识别系统</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="layui-body">
+        <!-- 内容主体区域 -->
+        <fieldset class="layui-elem-field layui-field-title" style="margin-top: 30px;">
+            <legend>识别系统</legend>
+        </fieldset>
+
+        <blockquote class="layui-elem-quote layui-text" style="position: relative; left: 10px;">
+            上传图片须知：照片内容参考下述”<b>示例图像</b>“。<b>拍照时取单独一片农作物叶子拍摄，背景不要有杂物</背景不要有杂物></b>
+            [照片格式: 仅支持.jpg]
+        </blockquote>
+
+        <div class="layui-row">
+            <div class="layui-col-xs4">
+                <div class="grid-demo">
+                    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 10px;">
+                        <legend>农作物图片</legend>
+                    </fieldset>
+
+
+                    {% csrf_token %}
+                    <div style="padding: 10px">
+                        <button type="button" class="layui-btn" id="choose_img">
+                            <i class="layui-icon layui-icon-upload"></i>选择图片
+                        </button>
+                        <div class="layui-upload-list">
+                            <img src="{% static 'image/default.jpg' %}" style="max-width: 370px; max-height: 370px">
+                        </div>
+                        <input type="submit" id="submit_img" class="layui-btn layui-btn-radius layui-btn-normal"
+                               style="font-size: 20px;" value="开始识别">
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="layui-divider1"></div>
+
+            <div class="layui-col-xs4">
+                <div class="grid-demo">
+                    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 10px;">
+                        <legend>预测结果</legend>
+                    </fieldset>
+
+                    <ul class="layui-timeline">
+                        <li class="layui-timeline-item">
+                            <i class="layui-icon layui-timeline-axis"></i>
+                            <div class="layui-timeline-content layui-text">
+                                <h3 class="layui-timeline-title">最大概率预测</h3>
+                                <blockquote class="layui-elem-quote layui-response-list" id="pred1" style="width: 85%;">
+
+                                </blockquote>
+                            </div>
+                        </li>
+                        <li class="layui-timeline-item">
+                            <i class="layui-icon layui-timeline-axis"></i>
+                            <div class="layui-timeline-content layui-text">
+                                <h3 class="layui-timeline-title">其他可能</h3>
+                                <blockquote class="layui-elem-quote layui-quote-nm layui-response-list" id="pred2"
+                                            style="width: 85%;">
+
+                                </blockquote>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="layui-divider2"></div>
+
+            <div class="layui-col-xs4">
+                <div class="grid-demo">
+                    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 10px;">
+                        <legend>病虫害信息及防治</legend>
+                    </fieldset>
+
+                    <h3 class="layui-timeline-title" id="name">
+                    </h3>
+
+                    <div class="layui-collapse" lay-filter="info_and_test">
+                        <div class="layui-colla-item">
+                            <h2 class="layui-colla-title">病虫害信息</h2>
+                            <div class="layui-colla-content layui-show" id="info">
+
+                            </div>
+                        </div>
+                        <div class="layui-colla-item">
+                            <h2 class="layui-colla-title">防治建议</h2>
+                            <div class="layui-colla-content layui-show" id="advice">
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<script type="text/javascript" src="{% static 'layui/layui.js' %}"></script>
+<script type="text/javascript" src="{% static 'js/jquery.js' %}"></script>
+<script>
+    layui.use(['element', 'layer', 'util'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+        var util = layui.util;
+        var $ = layui.$;
+        util.event('lay-header-event', {
+            menuLeft: function (othis) { // 左侧菜单事件
+                layer.msg('展开左侧菜单的操作', {icon: 0});
+            },
+            menuRight: function () {  // 右侧菜单事件
+                layer.open({
+                    type: 1,
+                    title: '<b>关于系统</b>',
+                    content: '<div style="padding: 5px;">&nbsp;&nbsp;&nbsp;毕业设计：基于深度学习的农作物病虫害识别系统</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;前端框架：Layui</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;后端框架：Django</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;深度学习模型：Resnet</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;数据集：AI Challenger 2018 病虫害分类数据集</div>',
+                    area: ['330px', '100%'],
+                    offset: 'rt', // 右上角
+                    anim: 'slideLeft', // 从右侧抽屉滑出
+                    shadeClose: true,
+                    scrollbar: false
+                });
+            }
+        });
+    });
+
+    layui.use(['upload', 'jquery'], function () {
+        var upload = layui.upload;
+        var $ = layui.jquery;
+        //执行实例
+        var uploadInst = upload.render({
+            elem: '#choose_img', //绑定元素
+            multiple: false,
+            method: 'POST',
+            bindAction: '#submit_img',
+            auto: false,  //禁止自动上传
+            data: {
+                'csrfmiddlewaretoken': function () {        //POST方法需要进行验证 获取验证
+                    return $(':input:first').val()
+                }
+            },
+            acceptMime: 'image/*',
+            exts: 'jpg|JPG',
+            url: "{% url 'upload' %}", //上传接口
+            choose: function (obj) { //obj参数包含的信息，跟 choose回调完全一致
+                //将每次选择的文件追加到文件队列
+                var lastFile = null;
+                obj.preview(function (index, file, result) {
+                    $(".layui-upload-list").empty();
+                    $(".layui-upload-list").append('<img src="' + result + '"  style="max-width:370px; max-height:370px;">')
+                    lastFile = file;
+                    // console.log(1, index); //得到文件索引
+                    // console.log(2, file.name); //得到文件对象
+                    // console.log(3, result); //得到文件base64编码，比如图片
+                })
+                obj.pushFile = function (){
+                    if (lastFile) {
+                        obj.queue.push(lastFile)
+                    }
+                };
+            },
+            done: function (res) {
+                //imgs = imgs.concat(res.Data)
+                //console.log(imgs)
+                if (res.code == 0) {
+                    layer.msg("图片上传成功！正在识别。", {icon: 1, time: 3000}
+                        //,function(){setTimeout('window.location.reload()',1000);}  //上传成功后刷新页面
+                        // window.location.href="{:url('test/index')}" //上传成功后跳转指定页面
+                    )
+                    //清空一下
+                    $("#pred1").empty()
+                    $("#pred2").empty()
+                    $("#name").empty()
+                    $("#info").empty()
+                    $("#advice").empty()
+
+                    //显示
+                    $("#pred1").append('<p>' + '预测类别: <b>' + res.label + '</b>，预测概率:<b>' + res.acc + '%</b></p>')
+                    $("#pred2").append('<p>' + '预测类别: <b>' + res.label2 + '</b>，预测概率:<b>' + res.acc2 + '%</b></p>')
+                    $("#name").append('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;名称：' + res.label)
+                    $("#info").append('<p>' + res.info + '</p>')
+                    $("#advice").append('<p>' + res.advice + '</p>')
+                }  //上传完毕回调
+            },
+            error: function () {
+                //请求异常回调
+            }
+        });
+    });
+</script>
+</body>
+</html>

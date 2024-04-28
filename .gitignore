@@ -1,0 +1,9 @@
+/data/train/*
+/data/test/*
+/data/onetest/*
+/mysite/static/model/*
+/mysite/media/*
+/code/checkpoints/best_model/*
+/code/checkpoints/resnet50/*
+/.idea
+**/.DS_Store

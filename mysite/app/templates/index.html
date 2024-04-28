@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>农作物病虫害识别系统</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'layui/css/layui.css' %}" media="all">
+    <style>
+        .layui-carousel img {
+            width: 100%;
+            height: auto;
+        }
+
+        #enter-btn {
+            position: relative;
+            top: -2px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="layui-layout layui-layout-admin">
+    <div class="layui-header">
+        <div class="layui-logo layui-hide-xs layui-bg-black">农作物病虫害识别系统</div>
+        <!-- 头部区域（可配合layui 已有的水平导航） -->
+        <ul class="layui-nav layui-layout-left">
+            <!-- 移动端显示 -->
+            <li class="layui-nav-item layui-show-xs-inline-block layui-hide-sm" lay-header-event="menuLeft">
+                <i class="layui-icon layui-icon-spread-left"></i>
+            </li>
+            <li class="layui-nav-item layui-hide-xs"><a href="{% url 'index' %}">主页</a></li>
+            <li class="layui-nav-item layui-hide-xs"><a href="{% url 'system' %}">识别系统</a></li>
+        </ul>
+        <ul class="layui-nav layui-layout-right">
+            <li class="layui-nav-item" lay-header-event="menuRight" lay-unselect>
+                <a href="javascript:;">
+                    <i class="layui-icon layui-icon-more-vertical"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="layui-side layui-bg-black">
+        <div class="layui-side-scroll">
+            <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+            <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                <li class="layui-nav-item"><a href="{% url 'index' %}">主页</a></li>
+                <li class="layui-nav-item layui-nav-itemed">
+                    <a class="" href="javascript:;">主要功能</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="{% url 'system' %}">识别系统</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="layui-body">
+        <!-- 内容主体区域 -->
+        &nbsp;
+        <blockquote class="layui-elem-quote" style="position: relative; left: 10px">
+            <b>基于深度学习的农作物病虫害识别系统</b>&nbsp;
+            <button type="button" class="layui-btn layui-btn-sm layui-btn-radius" id="enter-btn"
+                    onclick="window.location.href='{% url 'system' %}'">进入识别系统
+            </button>
+            <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;快速准确的植物病虫害检测对提高农业生产率是特别重要的，传统上依赖于人类专家来诊断由疾病、害虫、营养缺乏或极端天气引起的植物异常。
+            然而这样是昂贵、费时且不切实际的。为了应对这些挑战，利用图像处理技术进行植物病虫害识别已经成为了一个热门的研究课题。本系统利用残差神经网络（ResNet），经过训练得到效果较好的模型，可以从图像中自动提取特征，实现对农作物病虫害的快速、准确识别。
+        </blockquote>
+        <div style="padding: 10px;">
+            <div class="layui-carousel" id="test1">
+                <div carousel-item>
+                    <div style="background-image: url('{% static 'image/1.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <div style="background-image: url('{% static 'image/2.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <div style="background-image: url('{% static 'image/3.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <div style="background-image: url('{% static 'image/4.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <div style="background-image: url('{% static 'image/5.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <div style="background-image: url('{% static 'image/6.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <div style="background-image: url('{% static 'image/7.jpg' %}'); background-size: cover; background-position: center;"></div>
+                    <!-- 可以根据需要增加更多的图片 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript" src="{% static 'layui/layui.js' %}"></script>
+<script>
+    layui.use(['element', 'layer', 'util'], function () {
+        var element = layui.element;
+        var layer = layui.layer;
+        var util = layui.util;
+        var $ = layui.$;
+        util.event('lay-header-event', {
+            menuLeft: function (othis) { // 左侧菜单事件
+                layer.msg('展开左侧菜单的操作', {icon: 0});
+            },
+            menuRight: function () {  // 右侧菜单事件
+                layer.open({
+                    type: 1,
+                    title: '<b>关于系统</b>',
+                    content: '<div style="padding: 5px;">&nbsp;&nbsp;&nbsp;毕业设计：基于深度学习的农作物病虫害识别系统</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;前端框架：Layui</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;后端框架：Django</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;深度学习模型：Resnet</div>' +
+                        '<div>&nbsp;&nbsp;&nbsp;-&nbsp;数据集：AI Challenger 2018 病虫害分类数据集</div>',
+                    area: ['330px', '100%'],
+                    offset: 'rt', // 右上角
+                    anim: 'slideLeft', // 从右侧抽屉滑出
+                    shadeClose: true,
+                    scrollbar: false
+                });
+            }
+        });
+    });
+
+    layui.use('carousel', function () {
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#test1' //指向容器选择器
+            , width: '100%' //设置容器宽度
+            , height: '460px' //设置容器高度
+            , arrow: 'always' //始终显示箭头
+            , interval: 2500 //设置轮播时间为3秒
+            //,anim: 'updown' //切换动画方式
+        });
+    });
+</script>
+</body>
+</html>
