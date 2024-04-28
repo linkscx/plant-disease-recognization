@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'app.apps.AppConfig',
+    'app.apps.AppConfig', #注册新建的app,  app是文件夹, apps是apps.py文件, appconfig是类名
 ]
 
 MIDDLEWARE = [
@@ -120,8 +120,8 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 # 配置静态文件的路径       BASE_DIR是项目根目录
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, "static")
+STATICFILES_DIRS = [                    #注册static和media目录
+    os.path.join(BASE_DIR, "static")    #路径拼接, 把base_dir与static拼接
 ]
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

@@ -16,7 +16,7 @@ from .code.dataset.dataloader import *
 from .code.utils import *
 
 def index(request):
-    return render(request, 'index.html')
+    return render(request, 'index.html') #index.html在app的templates目录下
 
 
 def system(request):
@@ -31,7 +31,7 @@ def upload(request):
         fs = FileSystemStorage(location=settings.MEDIA_ROOT)
         filename = fs.save(unique_filename, file)
         filepath = str(settings.MEDIA_ROOT) + os.sep + str(filename)
-        result = predict(filepath)
+        result = predict(filepath) #进行预测
         index = int(result['index'])
         info = CropDisease.objects.filter(id=index).values_list('diseaseInfo')
         advice = CropDisease.objects.filter(id=index).values_list('advice')

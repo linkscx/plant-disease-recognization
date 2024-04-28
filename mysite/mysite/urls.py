@@ -20,5 +20,5 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('app.urls')),  # 添加这行
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('', include('app.urls')),  # 添加这行, 把app的urls包含进来
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) #配置media目录
