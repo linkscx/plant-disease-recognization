@@ -119,19 +119,6 @@ class FocalLoss(nn.Module): #另一种损失函数，可以解决数据类别不
 
         return balanced_focal_loss
 
-
-class MyEncoder(json.JSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, np.integer):
-            return int(obj)
-        elif isinstance(obj, np.floating):
-            return float(obj)
-        elif isinstance(obj, np.ndarray):
-            return obj.tolist()
-        else:
-            return super(MyEncoder, self).default(obj)
-
-
 def get_net(): #获取模型
     model = torchvision.models.resnet50(pretrained=True)
     model.avgpool = nn.AdaptiveAvgPool2d(1)
