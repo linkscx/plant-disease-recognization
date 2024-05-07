@@ -91,11 +91,10 @@ def get_files(root, mode):
         image_folders = list(map(lambda x: root + x, os.listdir(root)))
         all_images = list(map(lambda x: glob(x + "/*"), image_folders))  # 查找image_folders目录下的文件列表
         all_images = list(chain.from_iterable(all_images))  # 将.jpg和.JPG文件路径的列表合并成一个平铺的文件路径列表
-        all_images = pd.DataFrame({"filename": all_images})
         print("loading train dataset")
         for file in tqdm(all_images):
             all_data_path.append(file)
-            labels.append(int(file.split("/")[-1].split("\\")[0])) #用分割获取文件的类别目录名
+            labels.append(int(file.split("/")[-1].split("\\")[0])) #用分割获取文件的类别目录名, 系统不一致会导致这句出错，需要把-1改成-2
         all_files = pd.DataFrame({"filename": all_data_path, "label": labels})
         return all_files
     else:
