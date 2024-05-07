@@ -14,6 +14,14 @@ train = all[1::2]
 tl = [float(x[0]) for x in train]
 ta = [float(x[1]) / 100.0 for x in train]
 
+for i, num in enumerate(vl): #同步输出每个epoch的数值
+    print("vl epoch " + str(i) + ": " + str(num))
+    print("va epoch " + str(i) + ": " + str(va[i]))
+    print("tl epoch " + str(i) + ": " + str(tl[i]))
+    print("ta epoch " + str(i) + ": " + str(ta[i]))
+    print('----------------------')
+
+
 epochs = range(len(vl))  # 创建一个与列表长度相同的epoch范围
 
 # 创建一个新的图, 绘制损失
