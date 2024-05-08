@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from django.core.files.storage import FileSystemStorage
 from django.conf import settings
-from .models import CropDisease
+from .models import CropDisease              #引入CropDisease
 import uuid
 import os
 
@@ -19,7 +19,7 @@ def index(request):
 
 
 def system(request):
-    return render(request, 'system.html')
+    return render(request, 'system.html')#system.html在app的templates目录下
 
 def upload(request):
     if request.method == 'GET':
@@ -33,7 +33,7 @@ def upload(request):
 
         result = predict(filepath) #进行预测
         index = int(result['index'])
-        info = CropDisease.objects.filter(id=index).values_list('diseaseInfo')
+        info = CropDisease.objects.filter(id=index).values_list('diseaseInfo')#返回的index的diseaseInfo和advice值
         advice = CropDisease.objects.filter(id=index).values_list('advice')
         info = info[0][0] if info else None
         advice = advice[0][0] if advice else None
