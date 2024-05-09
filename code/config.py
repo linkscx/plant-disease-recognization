@@ -10,7 +10,7 @@ class DefaultConfigs(object):
     gpus = "0"
     train_label_dir = '../data/temp/labels/AgriculturalDisease_train_annotations.json'
     val_label_dir = '../data/temp/labels/AgriculturalDisease_validation_annotations.json'
-    out_file = './code/out.file'
+    out_file = '../code/out_batchsize32.file'
     # 超参数
     epochs = 40
     batch_size = 32
