@@ -51,8 +51,9 @@ def predict(filename): #filename是图片的绝对路径
     torch.backends.cudnn.benchmark = True
     warnings.filterwarnings('ignore')
     # 本地使用CPU
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    # device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else
+                          "mps" if torch.backends.mps.is_available() else
+                          "cpu")
     print(device)
 
     model = get_net()
