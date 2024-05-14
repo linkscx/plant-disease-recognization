@@ -20,7 +20,7 @@ print(device)
 def predict(test_loader, model, folds):
     csv_map = OrderedDict({"filepath" : [], "filename": [], "probability": []}) #CSV表格
     model.eval()
-    for i, (input, filepath) in enumerate(test_loader):
+    for i, (input, filepath) in enumerate(test_loader):#这一行是一个for循环，它遍历了test_loader中的所有数据。
         filename = [os.path.basename(x) for x in filepath]
         with torch.no_grad():
             image_var = input.to(device)
